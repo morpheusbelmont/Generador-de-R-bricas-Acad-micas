@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Generador de Rúbricas Académicas</title>
+
+
+<style>
+
+*{
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+
+body{
+margin:0;
+background:linear-gradient(135deg,#667eea,#764ba2);
+min-height:100vh;
+color:#333;
+}
+
+
+header{
+
+padding:35px;
+text-align:center;
+color:white;
+
+background:
+linear-gradient(120deg,#00c6ff,#0072ff);
+
+box-shadow:0 5px 20px #333;
+
+}
+
+
+header h1{
+margin:0;
+font-size:32px;
+}
+
+
+header p{
+opacity:.9;
+}
+
+
+
+
+.contenedor{
+
+width:90%;
+max-width:1100px;
+
+margin:30px auto;
+
+background:white;
+
+border-radius:25px;
+
+padding:25px;
+
+box-shadow:
+0 20px 40px rgba(0,0,0,.3);
+
+}
+
+
+
+.card{
+
+background:#f8f9ff;
+
+padding:20px;
+
+border-radius:20px;
+
+margin-bottom:20px;
+
+border-left:8px solid #667eea;
+
+}
+
+
+
+
+label{
+
+font-weight:bold;
+
+display:block;
+
+margin-top:15px;
+
+color:#5b3cc4;
+
+}
+
+
+
+input,textarea{
+
+width:100%;
+
+padding:12px;
+
+border-radius:12px;
+
+border:1px solid #bbb;
+
+margin-top:5px;
+
+font-size:15px;
+
+}
+
+
+
+textarea{
+
+height:70px;
+
+}
+
+
+
+
+button{
+
+border:none;
+
+padding:15px 20px;
+
+margin:8px;
+
+border-radius:15px;
+
+color:white;
+
+font-weight:bold;
+
+cursor:pointer;
+
+font-size:15px;
+
+}
+
+
+
+.generar{
+
+background:
+linear-gradient(45deg,#00b09b,#96c93d);
+
+}
+
+
+.guardar{
+
+background:
+linear-gradient(45deg,#4776e6,#8e54e9);
+
+}
+
+
+
+.borrar{
+
+background:
+linear-gradient(45deg,#ff416c,#ff4b2b);
+
+}
+
+
+.pdf{
+
+background:
+linear-gradient(45deg,#f7971e,#ffd200);
+
+}
+
+
+
+table{
+
+width:100%;
+
+border-collapse:collapse;
+
+margin-top:20px;
+
+}
+
+
+
+th{
+
+background:#667eea;
+
+color:white;
+
+padding:12px;
+
+}
+
+
+td{
+
+border:1px solid #ccc;
+
+padding:10px;
+
+text-align:center;
+
+}
+
+
+
+
+footer{
+
+text-align:center;
+
+background:#111;
+
+color:white;
+
+padding:25px;
+
+margin-top:40px;
+
+font-size:13px;
+
+}
+
+
+
+@media(max-width:700px){
+
+table{
+font-size:12px;
+}
+
+header h1{
+font-size:24px;
+}
+
+}
+
+
+</style>
+
+</head>
+
+
+
+<body>
+
+
+<header>
+
+<h1>📊 Generador de Rúbricas Académicas</h1>
+
+<p>Evaluación por competencias y criterios de aprendizaje</p>
+
+</header>
+
+
+
+
+
+<div class="contenedor">
+
+
+<div class="card">
+
+
+<label>📚 Nombre de la actividad</label>
+<input id="actividad">
+
+
+
+<label>🏫 Asignatura</label>
+<input id="asignatura">
+
+
+
+<label>🎯 Competencia evaluada</label>
+<textarea id="competencia"></textarea>
+
+
+
+<label>📝 Criterio de evaluación</label>
+<textarea id="criterio"></textarea>
+
+
+
+<label>⭐ Nivel Superior</label>
+<textarea id="superior"></textarea>
+
+
+
+<label>👍 Nivel Alto</label>
+<textarea id="alto"></textarea>
+
+
+
+<label>📘 Nivel Básico</label>
+<textarea id="basico"></textarea>
+
+
+
+<label>🔄 En proceso</label>
+<textarea id="proceso"></textarea>
+
+
+<label>⚖ Valor porcentual (%)</label>
+<input type="number" id="valor">
+
+
+</div>
+
+
+
+<button class="generar" onclick="generar()">
+✨ Crear Rúbrica
+</button>
+
+
+<button class="guardar" onclick="guardar()">
+💾 Guardar
+</button>
+
+
+<button class="guardar" onclick="cargar()">
+📂 Recuperar
+</button>
+
+
+<button class="borrar" onclick="limpiar()">
+🗑 Nueva
+</button>
+
+
+<button class="pdf" onclick="window.print()">
+📄 PDF
+</button>
+
+
+
+
+<div id="resultado"></div>
+
+
+
+</div>
+
+
+
+
+
+<footer>
+
+Desarrollado por
+
+<br><br>
+
+<strong>
+Lic. Carlos Eduardo Sepúlveda Toro
+</strong>
+
+<br>
+
+Diseñador Gráfico y Desarrollador en Multimedia
+
+<br>
+
+Especialista en Edumática
+
+</footer>
+
+
+
+
+
+
+
+<script>
+
+
+function generar(){
+
+
+resultado.innerHTML=`
+
+<h2>📋 Rúbrica Generada</h2>
+
+
+<h3>${actividad.value}</h3>
+
+<p>
+<b>Asignatura:</b>
+${asignatura.value}
+</p>
+
+
+<p>
+<b>Competencia:</b>
+${competencia.value}
+</p>
+
+
+
+<table>
+
+<tr>
+
+<th>Criterio</th>
+
+<th>⭐ Superior</th>
+
+<th>👍 Alto</th>
+
+<th>📘 Básico</th>
+
+<th>🔄 Proceso</th>
+
+<th>%</th>
+
+</tr>
+
+
+<tr>
+
+<td>${criterio.value}</td>
+
+<td>${superior.value}</td>
+
+<td>${alto.value}</td>
+
+<td>${basico.value}</td>
+
+<td>${proceso.value}</td>
+
+<td>${valor.value}%</td>
+
+
+</tr>
+
+
+</table>
+
+`;
+
+}
+
+
+
+
+
+function guardar(){
+
+
+let datos={};
+
+
+document.querySelectorAll(
+"input,textarea"
+).forEach(
+
+e=>{
+
+datos[e.id]=e.value;
+
+}
+
+);
+
+
+localStorage.setItem(
+"rubrica",
+JSON.stringify(datos)
+);
+
+
+alert("Rúbrica guardada");
+
+}
+
+
+
+
+
+
+function cargar(){
+
+
+let datos=
+JSON.parse(
+localStorage.getItem("rubrica")
+);
+
+
+if(!datos){
+
+alert("No hay información guardada");
+
+return;
+
+}
+
+
+for(let campo in datos){
+
+document.getElementById(campo).value=
+datos[campo];
+
+}
+
+
+}
+
+
+
+
+
+function limpiar(){
+
+document.querySelectorAll(
+"input,textarea"
+)
+.forEach(e=>e.value="");
+
+
+resultado.innerHTML="";
+
+}
+
+
+
+</script>
+
+
+
+
+</body>
+
+</html>
